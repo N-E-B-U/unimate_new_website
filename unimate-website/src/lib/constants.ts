@@ -9,8 +9,9 @@ export const FOOTER_LINKS = [
   { label: 'About Us',       href: '/about-us'       },
   { label: 'Contact Us',     href: '/contact-us'     },
   { label: 'FAQ',            href: '/faq'            },
-  { label: 'Terms of Use',   href: '/terms-of-use'   },
-  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Terms of Use',            href: '/terms-of-use'            },
+  { label: 'Privacy Policy',          href: '/privacy-policy'          },
+  { label: 'Child Safety Standards',  href: '/child-safety-standards'  },
 ]
 
 export const SUPPORT_EMAIL = 'info@unimate.ge'
