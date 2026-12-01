@@ -7,7 +7,7 @@ import { Footer } from '@/components/layout/Footer'
 
 export default function HomePage() {
   return (
-    <div className="h-screen overflow-y-scroll snap-y snap-mandatory">
+    <div className="h-screen -mt-20 md:-mt-24 overflow-y-scroll snap-y snap-mandatory">
       {/* ── Hero ──────────────────────────────────────────────────── */}
       <HeroSection />
 

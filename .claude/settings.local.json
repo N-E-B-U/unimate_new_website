@@ -35,7 +35,11 @@
       "Bash(npm install *)",
       "Bash(Copy-Item *)",
       "Bash(git pull *)",
-      "Bash(git rm *)"
+      "Bash(git rm *)",
+      "Bash(magick -version)",
+      "Bash(where magick *)",
+      "Bash(where convert *)",
+      "PowerShell(Get-NetTCPConnection *)"
     ]
   }
 }
