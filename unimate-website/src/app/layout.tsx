@@ -34,10 +34,7 @@ export default function RootLayout({
     <html lang="en" className={anton.variable} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col antialiased" suppressHydrationWarning>
         {/* Skip-to-content for keyboard / screen-reader users */}
-        <a
-          href="#main-content"
-          className="skip-link fixed left-4 top-4 z-[100] rounded bg-white px-4 py-2 text-sm font-bold text-brand-navy ring-2 ring-brand-magenta focus:outline-none"
-        >
+        <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
 
