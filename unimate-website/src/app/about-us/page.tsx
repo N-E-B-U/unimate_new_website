@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Footer } from '@/components/layout/Footer'
+import { PARTNERS } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'About Us — Unimate',
@@ -9,194 +9,303 @@ export const metadata: Metadata = {
     'Unimate is a community-driven platform designed for students to connect, build communities, and participate in various activities.',
 }
 
+const DO_ITEMS = [
+  { title: 'Discover & Join Communities',   body: 'Explore interest-based groups and students.' },
+  { title: 'Engage in Events & Activities', body: 'Stay active through events, meetups, and collaborative projects organized by students.' },
+  { title: 'Communicate with Ease',         body: 'Use built-in chat and forums for group discussions, direct messaging, and community interactions.' },
+  { title: 'Grow Through Challenges',       body: 'Participate in quests, challenges and level up through activity-based rewards.' },
+  { title: 'Build Your Network',            body: 'Connect with peers, mentors, and potential employers — all in one place.' },
+]
+
+const VALUES = [
+  { icon: '🤝', title: 'Community-Driven',    body: 'We believe the best experiences are built together. Students shape Unimate — we just amplify their voices.',       tintA: 'var(--violet)', tintB: 'var(--pink)'   },
+  { icon: '🌈', title: 'Radical Inclusivity', body: 'Everyone belongs. Different backgrounds, interests, and personalities make our communities stronger.',               tintA: 'var(--cyan)',   tintB: 'var(--violet)' },
+  { icon: '🚪', title: 'Opportunity for All', body: "Whether it's a new friendship, a community, or a career move — we exist to open doors for every student.",           tintA: 'var(--pink)',   tintB: 'var(--yellow)' },
+  { icon: '🔍', title: 'Transparency & Trust', body: 'We communicate openly, build responsibly, and grow alongside our users — always with honesty.',                     tintA: 'var(--violet)', tintB: 'var(--cyan)'   },
+]
+
 export default function AboutUsPage() {
   return (
-    <div className="w-full">
-
-      {/* ── Page hero ─────────────────────────────────────────────── */}
-      <section className="w-full brand-gradient py-16 md:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-display text-5xl md:text-6xl text-white leading-tight">
-            Where Students<br />Meet Opportunities
-          </h1>
+    <section
+      className="relative mx-auto"
+      style={{ maxWidth: 1180, padding: 'clamp(40px,6vw,80px) clamp(18px,5vw,56px) 0' }}
+    >
+      {/* Hero */}
+      <div className="mx-auto mb-[clamp(40px,6vw,70px)] max-w-[820px] text-center">
+        <div
+          data-reveal
+          className="mb-[24px] inline-flex items-center gap-[9px] rounded-full px-[15px] py-[8px] text-[13.5px] font-bold"
+          style={{ border: '1px solid var(--border)', background: 'var(--surface)' }}
+        >
+          <span
+            className="inline-block h-2 w-2 rounded-full"
+            style={{ background: 'var(--cyan)', boxShadow: '0 0 12px var(--cyan)' }}
+          />
+          Student Movement
         </div>
-      </section>
-
-      {/* ── Core description ─────────────────────────────────────── */}
-      <section className="w-full bg-white py-14 md:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <p className="text-lg md:text-xl font-bold text-gray-800 leading-relaxed">
-            Unimate is a community-driven platform designed for students to connect,
-            build communities, and participate in various activities.
-          </p>
-        </div>
-      </section>
-
-      {/* ── Our Mission ──────────────────────────────────────────── */}
-      <section className="w-full bg-gray-50 py-14 md:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-4">
-          <p className="text-sm font-bold uppercase tracking-widest text-brand-magenta">
-            Student Movement
-          </p>
-          <h2 className="font-display text-3xl md:text-4xl text-black">Our Mission</h2>
-          <p className="text-base md:text-lg font-bold text-gray-600 leading-relaxed">
-            We&apos;re reshaping the student experience by empowering young people to build
-            meaningful connections, unlock personal and professional growth, and enjoy
-            university life to the fullest. Our vision is to turn everyday campus moments
-            into lifelong friendships, career opportunities, and unforgettable adventures.
-          </p>
-        </div>
-      </section>
-
-      {/* ── What We Do ───────────────────────────────────────────── */}
-      <section className="w-full bg-white py-14 md:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-6">
-          <h2 className="font-display text-3xl md:text-4xl text-black">What We Do</h2>
-          <p className="text-base md:text-lg font-bold text-gray-600 leading-relaxed">
-            Unimate is a community-driven platform built to enrich student life — socially,
-            academically, and professionally. Here&apos;s what we offer:
-          </p>
-          <ul className="space-y-3">
-            {[
-              'Discover and Join Communities: Explore interest-based groups and students.',
-              'Engage in Events & Activities: Stay active through events, meetups, and collaborative projects organized by students.',
-              'Communicate with Ease: Use built-in chat and forums for group discussions, direct messaging, and community interactions.',
-              'Grow Through: Participate in quests, challenges and level up through activity-based rewards.',
-              'Build Your Network: Connect with peers, mentors, and potential employers — all in one place.',
-            ].map((item) => (
-              <li key={item} className="flex gap-3 font-bold text-base text-gray-700 leading-relaxed">
-                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full brand-gradient" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ── Who We Serve ─────────────────────────────────────────── */}
-      <section className="w-full bg-gray-50 py-14 md:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-4">
-          <h2 className="font-display text-3xl md:text-4xl text-black">Who We Serve</h2>
-          <p className="text-base md:text-lg font-bold text-gray-600 leading-relaxed">
-            Unimate is for every student — from curious first-years finding their way to club
-            leaders building communities to ambitious upperclassmen preparing for their careers.
-            Whether you&apos;re looking for new friends, meaningful projects, personal growth, or
-            professional opportunities, there&apos;s a place for you here.
-          </p>
-        </div>
-      </section>
-
-      {/* ── Our Values ───────────────────────────────────────────── */}
-      <section className="w-full bg-white py-14 md:py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-3xl md:text-4xl text-black mb-10">Our Values</h2>
-          <div className="grid gap-6 sm:grid-cols-2">
-            {[
-              {
-                title: 'Community-Driven',
-                body: 'We believe the best experiences are built together. Students shape Unimate — we just amplify their voices.',
-              },
-              {
-                title: 'Radical Inclusivity',
-                body: 'Everyone belongs. Different backgrounds, interests, and personalities make our communities stronger.',
-              },
-              {
-                title: 'Opportunity for All',
-                body: 'Whether it\'s a new friendship, a community, or a career move — we exist to open doors for every student.',
-              },
-              {
-                title: 'Transparency & Trust',
-                body: 'We communicate openly, build responsibly, and grow alongside our users — always with honesty.',
-              },
-            ].map((v) => (
-              <div key={v.title} className="rounded-2xl border border-gray-100 bg-gray-50 p-7 space-y-2">
-                <h3 className="font-display text-xl text-brand-navy">{v.title}</h3>
-                <p className="font-bold text-base text-gray-600 leading-relaxed">{v.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Partners & Endorsements ───────────────────────────────── */}
-      <section className="w-full bg-gray-50 py-14 md:py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 mb-10">
-          <h2 className="font-display text-3xl md:text-4xl text-black text-center">
-            Partners &amp; Endorsements
-          </h2>
-        </div>
-        {/* Infinite scrolling marquee — two identical sets side by side; animation
-            shifts left by exactly 50% then loops, creating a seamless ticker. */}
-        <div className="overflow-hidden">
-          <div className="partner-marquee">
-            {[
-              { src: '/partners/partner-gipa.png',                   alt: 'GIPA – Georgian Institute of Public Affairs' },
-              { src: '/partners/partner-university-of-georgia.png',  alt: 'University of Georgia' },
-              { src: '/partners/partner-bau.png',                    alt: 'BAU International University Batumi' },
-              { src: '/partners/partner-btu.png',                    alt: 'BTU – Business and Technology University' },
-              { src: '/partners/partner-sulkhan-saba.png',           alt: 'Sulkhan-Saba Orbeliani University' },
-              { src: '/partners/partner-startup.png',                alt: 'StartUP Factory' },
-              { src: '/partners/partner-jobs-ge.png',                alt: 'jobs.ge' },
-              { src: '/partners/partner-dk-jobs.png',                alt: 'DK. Jobs' },
-              { src: '/partners/partner-awork.png',                  alt: 'Awork' },
-              { src: '/partners/partner-premiumcard.png',            alt: 'Premium Card' },
-              { src: '/partners/partner-palitra.png',                alt: 'Palitra L' },
-              { src: '/partners/partner-pirveli.png',                alt: 'Pirveli' },
-              { src: '/partners/partner-board-games-corner.png',     alt: 'Board Games Corner' },
-              { src: '/partners/partner-bitisi.png',                 alt: 'Bitisi Youth Organisation' },
-              { src: '/partners/partner-j.png',                      alt: 'Partner' },
-              /* duplicate set for seamless loop */
-              { src: '/partners/partner-gipa.png',                   alt: 'GIPA – Georgian Institute of Public Affairs' },
-              { src: '/partners/partner-university-of-georgia.png',  alt: 'University of Georgia' },
-              { src: '/partners/partner-bau.png',                    alt: 'BAU International University Batumi' },
-              { src: '/partners/partner-btu.png',                    alt: 'BTU – Business and Technology University' },
-              { src: '/partners/partner-sulkhan-saba.png',           alt: 'Sulkhan-Saba Orbeliani University' },
-              { src: '/partners/partner-startup.png',                alt: 'StartUP Factory' },
-              { src: '/partners/partner-jobs-ge.png',                alt: 'jobs.ge' },
-              { src: '/partners/partner-dk-jobs.png',                alt: 'DK. Jobs' },
-              { src: '/partners/partner-awork.png',                  alt: 'Awork' },
-              { src: '/partners/partner-premiumcard.png',            alt: 'Premium Card' },
-              { src: '/partners/partner-palitra.png',                alt: 'Palitra L' },
-              { src: '/partners/partner-pirveli.png',                alt: 'Pirveli' },
-              { src: '/partners/partner-board-games-corner.png',     alt: 'Board Games Corner' },
-              { src: '/partners/partner-bitisi.png',                 alt: 'Bitisi Youth Organisation' },
-              { src: '/partners/partner-j.png',                      alt: 'Partner' },
-            ].map((logo, i) => (
-              <div
-                key={`${logo.src}-${i}`}
-                className="shrink-0 flex items-center justify-center mr-10 w-56 h-32"
-              >
-                <Image
-                  src={logo.src}
-                  alt={logo.alt}
-                  width={224}
-                  height={128}
-                  className="object-contain w-full h-full"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Join the Movement CTA ─────────────────────────────────── */}
-      <section className="w-full brand-gradient py-16 md:py-24">
-        <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <h2 className="font-display text-4xl md:text-5xl text-white">Join the Movement</h2>
-          <p className="text-lg font-bold text-white/90 leading-relaxed">
-            Become a Unimate ambassador or partner and help shape the future of student life.
-          </p>
-          <p className="text-base font-bold text-white/80">We&apos;d love to connect.</p>
-          <Link
-            href="/contact-us"
-            className="inline-flex items-center justify-center rounded-full bg-white px-8 py-3 text-base font-bold text-brand-magenta hover:bg-white/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white mt-2"
+        <h1
+          className="m-0 mb-[22px]"
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 400,
+            lineHeight: '.98',
+            letterSpacing: '-.01em',
+            fontSize: 'clamp(40px,7vw,88px)',
+          }}
+        >
+          Where Students
+          <br />
+          <span
+            style={{
+              background: 'var(--grad)',
+              backgroundSize: '200% auto',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              animation: 'gradShift 4s linear infinite alternate',
+              whiteSpace: 'nowrap',
+            }}
           >
-            Reach out to us
-          </Link>
-        </div>
-      </section>
+            Meet Opportunities
+          </span>
+        </h1>
+        <p
+          data-reveal
+          className="mx-auto m-0 max-w-[620px]"
+          style={{ fontSize: 'clamp(17px,1.5vw,20px)', lineHeight: 1.55, color: 'var(--muted)' }}
+        >
+          Unimate is a community-driven platform designed for students to connect, build communities, and
+          participate in various activities.
+        </p>
+      </div>
 
-      <Footer />
-    </div>
+      {/* Mission + Who we serve */}
+      <div
+        className="grid gap-[clamp(18px,2.5vw,28px)]"
+        style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%,340px), 1fr))', marginBottom: 'clamp(30px,4vw,48px)' }}
+      >
+        <article
+          data-reveal
+          data-tilt
+          style={{
+            padding: 'clamp(26px,3vw,40px)',
+            borderRadius: 26,
+            border: '1px solid var(--border)',
+            background: 'linear-gradient(165deg, color-mix(in oklab, var(--violet) 22%, var(--solid)), var(--solid))',
+          }}
+        >
+          <div className="mb-[14px] text-[13px] font-bold uppercase" style={{ letterSpacing: '.12em', color: 'var(--accent)' }}>
+            Our Mission
+          </div>
+          <p className="m-0" style={{ fontSize: 'clamp(16px,1.3vw,18px)', lineHeight: 1.6, color: 'var(--text)' }}>
+            We&rsquo;re reshaping the student experience by empowering young people to build meaningful connections,
+            unlock personal and professional growth, and enjoy university life to the fullest. Our vision is to turn
+            everyday campus moments into lifelong friendships, career opportunities, and unforgettable adventures.
+          </p>
+        </article>
+        <article
+          data-reveal
+          data-tilt
+          style={{
+            padding: 'clamp(26px,3vw,40px)',
+            borderRadius: 26,
+            border: '1px solid var(--border)',
+            background: 'linear-gradient(165deg, color-mix(in oklab, var(--cyan) 18%, var(--solid)), var(--solid))',
+          }}
+        >
+          <div className="mb-[14px] text-[13px] font-bold uppercase" style={{ letterSpacing: '.12em', color: 'var(--accent2)' }}>
+            Who We Serve
+          </div>
+          <p className="m-0" style={{ fontSize: 'clamp(16px,1.3vw,18px)', lineHeight: 1.6, color: 'var(--text)' }}>
+            Unimate is for every student — from curious first-years finding their way to club leaders building
+            communities to ambitious upperclassmen preparing for their careers. Whether you&rsquo;re looking for new
+            friends, meaningful projects, personal growth, or professional opportunities, there&rsquo;s a place for you here.
+          </p>
+        </article>
+      </div>
+
+      {/* What We Do */}
+      <div data-reveal style={{ marginBottom: 'clamp(30px,4vw,48px)' }}>
+        <h2
+          className="m-0 mb-[22px]"
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 400,
+            fontSize: 'clamp(28px,4vw,46px)',
+            letterSpacing: '-.01em',
+          }}
+        >
+          What We Do
+        </h2>
+        <div
+          className="grid gap-[14px]"
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%,240px), 1fr))' }}
+        >
+          {DO_ITEMS.map((d) => (
+            <div
+              key={d.title}
+              data-reveal
+              style={{
+                padding: 22,
+                borderRadius: 20,
+                border: '1px solid var(--border)',
+                background: 'var(--surface)',
+              }}
+            >
+              <div className="mb-[6px] font-bold" style={{ color: 'var(--text)' }}>{d.title}</div>
+              <div className="text-[15px] leading-[1.5]" style={{ color: 'var(--muted)' }}>{d.body}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Our Values */}
+      <div data-reveal style={{ marginBottom: 'clamp(30px,4vw,48px)' }}>
+        <h2
+          className="m-0 mb-[22px]"
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 400,
+            fontSize: 'clamp(28px,4vw,46px)',
+            letterSpacing: '-.01em',
+          }}
+        >
+          Our Values
+        </h2>
+        <div
+          className="grid gap-[14px]"
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%,240px), 1fr))' }}
+        >
+          {VALUES.map((v) => (
+            <article
+              key={v.title}
+              data-reveal
+              data-tilt
+              style={{
+                padding: 26,
+                borderRadius: 22,
+                border: '1px solid var(--border)',
+                background: 'var(--surface)',
+              }}
+            >
+              <div
+                data-fx
+                className="mb-[16px] grid place-items-center text-[24px]"
+                aria-hidden="true"
+                style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: 15,
+                  background: `linear-gradient(135deg, ${v.tintA}, ${v.tintB})`,
+                }}
+              >
+                {v.icon}
+              </div>
+              <h3
+                className="m-0 mb-[8px]"
+                style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 21 }}
+              >
+                {v.title}
+              </h3>
+              <p className="m-0 text-[15px] leading-[1.55]" style={{ color: 'var(--muted)' }}>
+                {v.body}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* Partners & Endorsements */}
+      <div data-reveal style={{ marginBottom: 'clamp(30px,4vw,48px)' }}>
+        <h2
+          className="m-0 mb-[8px]"
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 400,
+            fontSize: 'clamp(28px,4vw,46px)',
+            letterSpacing: '-.01em',
+          }}
+        >
+          Partners &amp; Endorsements
+        </h2>
+        <div
+          className="mt-[22px] grid gap-[12px]"
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))' }}
+        >
+          {PARTNERS.map((p) => (
+            <div
+              key={p.src}
+              className="flex items-center justify-center overflow-hidden"
+              style={{
+                ['--logo-scale' as string]: p.scale,
+                height: 84,
+                padding: 16,
+                borderRadius: 16,
+                border: '1px solid var(--border)',
+                background: '#fff',
+              }}
+            >
+              <Image
+                src={p.src}
+                alt={p.alt}
+                width={200}
+                height={80}
+                loading="lazy"
+                className="block h-full object-contain"
+                style={{
+                  width: '84%',
+                  objectPosition: 'center',
+                  transform: 'scale(var(--logo-scale, 1))',
+                  transformOrigin: 'center',
+                }}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Join the Movement CTA */}
+      <div
+        data-reveal
+        className="relative overflow-hidden text-center"
+        style={{
+          padding: 'clamp(40px,6vw,70px) clamp(24px,5vw,60px)',
+          borderRadius: 32,
+          border: '1px solid var(--border)',
+          background:
+            'radial-gradient(120% 140% at 50% 0%, color-mix(in oklab, var(--violet) 30%, transparent), transparent 60%), var(--solid)',
+          marginBottom: 'clamp(50px,7vw,90px)',
+        }}
+      >
+        <h2
+          className="m-0 mb-[14px]"
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 400,
+            fontSize: 'clamp(32px,5vw,60px)',
+            letterSpacing: '-.01em',
+          }}
+        >
+          Join the Movement
+        </h2>
+        <p className="mx-auto m-0 mb-[10px] max-w-[560px]" style={{ color: 'var(--muted)', fontSize: 'clamp(16px,1.5vw,19px)' }}>
+          Become a Unimate ambassador or partner and help shape the future of student life.
+        </p>
+        <p className="mx-auto m-0 mb-[28px]" style={{ color: 'var(--text)', fontSize: 'clamp(16px,1.5vw,19px)' }}>
+          We&rsquo;d love to connect.
+        </p>
+        <Link
+          href="/contact-us"
+          data-magnetic
+          className="inline-flex rounded-[15px] px-[32px] py-[16px] text-[17px] font-bold text-white"
+          style={{
+            background: 'var(--grad)',
+            boxShadow: '0 18px 44px -12px color-mix(in oklab, var(--pink) 60%, transparent)',
+          }}
+        >
+          Reach out to us
+        </Link>
+      </div>
+    </section>
   )
 }

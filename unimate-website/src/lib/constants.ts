@@ -16,6 +16,24 @@ export const FOOTER_LINKS = [
 
 export const SUPPORT_EMAIL = 'info@unimate.ge'
 
+export const PARTNERS: { src: string; alt: string; scale: number }[] = [
+  { src: '/partners/partner-gipa.png',                 alt: 'GIPA – Georgian Institute of Public Affairs', scale: 1.19 },
+  { src: '/partners/partner-university-of-georgia.png', alt: 'University of Georgia',                       scale: 1.19 },
+  { src: '/partners/partner-bau.png',                  alt: 'BAU International University Batumi',          scale: 1.12 },
+  { src: '/partners/partner-btu.png',                  alt: 'BTU – Business and Technology University',    scale: 1.19 },
+  { src: '/partners/partner-sulkhan-saba.png',         alt: 'Sulkhan-Saba Orbeliani University',            scale: 1.12 },
+  { src: '/partners/partner-startup.png',              alt: 'StartUP Factory',                              scale: 1.12 },
+  { src: '/partners/partner-jobs-ge.png',              alt: 'jobs.ge',                                      scale: 1    },
+  { src: '/partners/partner-dk-jobs.png',              alt: 'DK. Jobs',                                     scale: 1.19 },
+  { src: '/partners/partner-awork.png',                alt: 'Awork',                                        scale: 1.12 },
+  { src: '/partners/partner-premiumcard.png',          alt: 'Premium Card',                                 scale: 1.12 },
+  { src: '/partners/partner-palitra.png',              alt: 'Palitra L',                                    scale: 1.25 },
+  { src: '/partners/partner-pirveli.png',              alt: 'Pirveli',                                      scale: 1.19 },
+  { src: '/partners/partner-board-games-corner.png',   alt: 'Board Games Corner',                           scale: 1.25 },
+  { src: '/partners/partner-bitisi.png',               alt: 'Bitisi Youth Organisation',                    scale: 1    },
+  { src: '/partners/partner-j.png',                    alt: 'Partner',                                      scale: 1.2  },
+]
+
 export const SOCIAL_LINKS = [
   { label: 'Facebook',  href: 'https://facebook.com/unimate.ge'  },
   { label: 'Instagram', href: 'https://instagram.com/unimate.ge' },

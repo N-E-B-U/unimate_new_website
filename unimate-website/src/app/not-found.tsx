@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { Footer } from '@/components/layout/Footer'
 
 export default function NotFound() {
   return (
@@ -25,7 +24,7 @@ export default function NotFound() {
         Back to Home
       </Link>
     </div>
-    <Footer />
+
     </div>
   )
 }

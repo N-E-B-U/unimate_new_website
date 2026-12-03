@@ -1,20 +1,21 @@
 'use client'
 
 import { useState } from 'react'
+import { FloatingField } from './FloatingField'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
 export function JoinForm() {
   const [status, setStatus] = useState<Status>('idle')
-  const [errorMsg, setErrorMsg] = useState('')
+  const [error, setError] = useState('')
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setStatus('submitting')
-    setErrorMsg('')
-
+    setError('')
     const form = e.currentTarget
-    const email = (form.elements.namedItem('email') as HTMLInputElement).value
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim()
+    if (!email) { setError('Please enter your email.'); setStatus('error'); return }
 
     try {
       const res = await fetch('/api/join', {
@@ -27,62 +28,59 @@ export function JoinForm() {
         form.reset()
       } else {
         const data = await res.json().catch(() => ({}))
-        setErrorMsg(data.error ?? '')
+        setError(data.error ?? 'Something went wrong. Please try again.')
         setStatus('error')
       }
     } catch {
+      setError('Network error. Please try again or email us directly.')
       setStatus('error')
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      <div>
-        <label htmlFor="join-email" className="block text-sm font-bold text-gray-700 mb-1">
-          Email <span aria-hidden="true" className="text-brand-magenta">*</span>
-        </label>
-        <input
-          id="join-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          placeholder="your@email.com"
-          className="w-full rounded-lg border border-gray-300 px-4 py-3 text-base font-bold text-black placeholder:font-normal placeholder:text-gray-400 transition focus:outline-none focus:ring-2 focus:ring-brand-magenta focus:border-transparent"
-        />
-      </div>
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      data-reveal
+      className="mx-auto flex flex-col gap-[14px]"
+      style={{ maxWidth: 520, marginBottom: 'clamp(34px,5vw,54px)' }}
+    >
+      <FloatingField name="email" label="Email" type="email" autoComplete="email" required />
+
+      {status === 'error' && (
+        <div role="alert" className="text-[14px] font-semibold" style={{ color: 'var(--pink)' }}>
+          {error}
+        </div>
+      )}
 
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="w-full rounded-full brand-gradient py-3 px-8 text-base font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-magenta focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+        data-magnetic
+        className="rounded-[14px] py-[17px] text-[17px] font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
+        style={{ background: 'var(--grad)', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}
       >
         {status === 'submitting' ? 'Submitting…' : 'Send'}
       </button>
 
       {status === 'success' && (
-        <div role="alert" className="flex items-start gap-3 rounded-lg border border-green-300 bg-green-50 p-4 text-green-800">
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="mt-0.5 shrink-0 w-5 h-5 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="m9 11 3 3L22 4" />
-          </svg>
-          <p className="text-sm font-bold">
-            We&apos;ll send you an invitation soon. Check your inbox!
-          </p>
-        </div>
-      )}
-
-      {status === 'error' && (
-        <div role="alert" className="flex items-start gap-3 rounded-lg border border-red-300 bg-red-50 p-4 text-red-800">
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="mt-0.5 shrink-0 w-5 h-5 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="12" r="10" /><line x1="15" x2="9" y1="9" y2="15" /><line x1="9" x2="15" y1="9" y2="15" />
-          </svg>
-          <div className="text-sm">
-            <p className="font-bold">Something went wrong.</p>
-            {errorMsg && <p className="mt-1 font-mono text-xs break-all">{errorMsg}</p>}
-            <p className="mt-1">Please try again or email us at{' '}
-              <a href="mailto:[email protected]" className="underline hover:no-underline">[email protected]</a>
-            </p>
-          </div>
+        <div
+          role="alert"
+          className="flex items-center gap-[10px] rounded-[14px] p-[16px] font-semibold"
+          style={{
+            background: 'color-mix(in oklab, var(--cyan) 18%, var(--solid))',
+            border: '1px solid var(--border)',
+            color: 'var(--text)',
+          }}
+        >
+          <span
+            className="grid place-items-center text-[15px] text-white"
+            style={{ width: 26, height: 26, borderRadius: '50%', background: 'var(--grad)' }}
+            aria-hidden="true"
+          >
+            ✓
+          </span>
+          Invitation on its way — check your inbox!
         </div>
       )}
     </form>

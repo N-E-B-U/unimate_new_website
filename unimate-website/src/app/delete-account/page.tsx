@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { DeleteAccountForm } from '@/components/ui/DeleteAccountForm'
-import { Footer } from '@/components/layout/Footer'
 import { SUPPORT_EMAIL } from '@/lib/constants'
 
 export const metadata: Metadata = {
@@ -36,7 +35,7 @@ export default function DeleteAccountPage() {
           <DeleteAccountForm />
         </div>
       </section>
-      <Footer />
+
     </div>
   )
 }

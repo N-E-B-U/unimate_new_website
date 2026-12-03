@@ -1,65 +1,229 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────────
+   Design tokens — dark (default) + light
+   Keep all raw brand colours too, so Tailwind utilities
+   (bg-brand-magenta etc.) still resolve for legacy spots.
+   ───────────────────────────────────────────────────────────── */
 @theme {
-  /* Brand colours */
-  --color-brand-magenta: #A30D88;
-  --color-brand-navy: #000181;
+  /* Static brand palette (always available) */
+  --color-brand-magenta:  #A30D88;
+  --color-brand-navy:     #000181;
   --color-brand-lavender: #AAB4F7;
-  --color-brand-pink: #CE6ABF;
+  --color-brand-pink:     #CE6ABF;
 
-  /* Typography – Impact is system; Anton (loaded via next/font) fills the variable */
+  /* Fonts */
   --font-display: Impact, var(--font-anton), "Arial Black", sans-serif;
-  --font-body: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-body:    Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-ka:      var(--font-noto-georgian), Arial, "Helvetica Neue", sans-serif;
 }
 
-/* ─── Global resets & base ─────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────
+   Theme variables. Set on <html> so color:var(--text) and
+   background:var(--bg) resolve on the themed root element —
+   headings go dark navy in light mode as required.
+   ───────────────────────────────────────────────────────────── */
+html[data-theme="dark"] {
+  --bg:       #06011c;
+  --bg2:      #100539;
+  --solid:    #140833;
+  --surface:  rgba(255,255,255,.055);
+  --surface2: rgba(255,255,255,.085);
+  --border:   rgba(255,255,255,.1);
+  --text:     #ffffff;
+  --muted:    #bcc2ee;
+  --pink:     #CE6ABF;
+  --yellow:   #AAB4F7;
+  --cyan:     #AAB4F7;
+  --violet:   #A30D88;
+  --accent:   #CE6ABF;
+  --accent2:  #AAB4F7;
+  --grad:     linear-gradient(100deg,#AAB4F7 0%,#CE6ABF 50%,#A30D88 100%);
+  --net:      170,180,247;
+}
+
+html[data-theme="light"] {
+  --bg:       #f2f1ff;
+  --bg2:      #e6e7ff;
+  --solid:    #ffffff;
+  --surface:  rgba(0,1,129,.045);
+  --surface2: rgba(0,1,129,.08);
+  --border:   rgba(0,1,129,.14);
+  --text:     #0a0733;
+  --muted:    #53528a;
+  --pink:     #A30D88;
+  --yellow:   #AAB4F7;
+  --cyan:     #000181;
+  --violet:   #A30D88;
+  --accent:   #A30D88;
+  --accent2:  #000181;
+  --grad:     linear-gradient(100deg,#000181 0%,#A30D88 100%);
+  --net:      0,1,129;
+}
+
+/* ─── Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
 html {
   scroll-behavior: smooth;
+  color: var(--text);
+  background: var(--bg);
+  /* Themed radial background accents */
+  background-image:
+    radial-gradient(130% 90% at 80% -10%, color-mix(in oklab, var(--violet) 22%, transparent) 0%, transparent 55%),
+    radial-gradient(120% 80% at 0% 10%,  color-mix(in oklab, var(--pink)   14%, transparent) 0%, transparent 50%);
+  transition: background-color .5s ease, color .5s ease;
 }
 
 body {
+  margin: 0;
+  color: var(--text);
+  background: transparent;
   font-family: var(--font-body);
-  color: #000000;
-  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-/* ─── Brand gradient helpers ────────────────────────────── */
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--pink); }
+::selection { background: var(--pink); color: #fff; }
+
+/* ─── Brand gradient helpers ───────────────────────────────── */
 .brand-gradient {
-  background-image: linear-gradient(to right, #A30D88, #CE6ABF, #000181);
+  background-image: var(--grad);
 }
-
 .brand-gradient-text {
-  background-image: linear-gradient(to right, #A30D88, #CE6ABF, #000181);
+  background-image: var(--grad);
+  background-size: 200% auto;
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent;
 }
 
-/* ─── Partner logo marquee ──────────────────────────────── */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+/* Reusable glass surface */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+.glass-2 {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
 }
 
-/* width: max-content lets translateX(-50%) target content width, not viewport.
-   mr-6 on each card makes every item (including the last in set 1) the same
-   184px pitch, so 50% lands exactly at the start of the duplicate set. */
-.partner-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
+/* ─── Keyframes (shared) ───────────────────────────────────── */
+@keyframes floatY     { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes gradShift  { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes wordUp     { to { transform: translateY(0); opacity: 1; } }
+@keyframes marquee    { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(-50%,0,0); } }
+
+[data-marquee] {
+  animation: marquee var(--marquee-duration, 19s) linear infinite;
   will-change: transform;
 }
+[data-mq-group] { display: inline-flex; align-items: center; flex: none; }
+.mq-item { display: inline-flex; align-items: center; flex: none; }
+.mq-item::after { content: "\2726"; padding-inline: .62em; }
+[data-marquee-wrap]:hover [data-marquee],
+[data-marquee-wrap]:focus-within [data-marquee],
+[data-marquee][data-offscreen="1"] { animation-play-state: paused; }
 
-/* ─── Accessibility: skip link ──────────────────────────── */
-/* Visually hidden until focused (standard sr-only technique). */
+/* ─── Reveal (IntersectionObserver fade/slide up) ──────────── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Focus ring (shared) ──────────────────────────────────── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[data-magnetic]:focus-visible,
+[data-step]:focus-visible {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ─── Reduced motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001s !important;
+  }
+  [data-word] > span { transform: translateY(0) !important; opacity: 1 !important; }
+  [data-marquee]      { animation-name: none !important; transform: none !important; }
+  [data-marquee-wrap] { overflow-x: auto !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+/* ─── Route transition (250ms fade + slide) ───────────────── */
+@keyframes routeFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.route-fade {
+  animation: routeFade .25s cubic-bezier(.2,.8,.2,1);
+  will-change: opacity, transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-fade { animation: none; }
+}
+
+/* ─── Autofill detection (Chrome fires animationstart) ────── */
+/* Zero-change keyframes we hook into from React to know when Chrome autofilled a field. */
+@keyframes onAutoFillStart { from {} to {} }
+@keyframes onAutoFillCancel { from {} to {} }
+input[data-autofill-detect]:-webkit-autofill,
+textarea[data-autofill-detect]:-webkit-autofill {
+  animation-name: onAutoFillStart;
+  animation-duration: 0.001s;
+  /* Keep the autofilled values readable against our themed dark surface. */
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--solid) inset;
+  transition: background-color 999999s ease-out 0s;
+  caret-color: var(--text);
+}
+input[data-autofill-detect]:not(:-webkit-autofill),
+textarea[data-autofill-detect]:not(:-webkit-autofill) {
+  animation-name: onAutoFillCancel;
+  animation-duration: 0.001s;
+}
+
+/* ─── Button lift + glow on hover-capable devices ──────────── */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a[data-magnetic],
+  button[data-magnetic] {
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), filter .25s, box-shadow .25s;
+  }
+  a[data-magnetic]:hover,
+  button[data-magnetic]:hover {
+    filter: brightness(1.06);
+  }
+}
+
+/* ─── Light-mode polish from handoff ───────────────────────── */
+html[data-theme="light"] [data-soon] { border: 1px solid rgba(0,1,129,.28); }
+html[data-theme="light"] [data-glow] {
+  mix-blend-mode: normal !important;
+  opacity: .2 !important;
+  background: radial-gradient(circle, rgba(163,13,136,.55) 0%, transparent 70%) !important;
+}
+
+/* ─── Accessibility: skip link ─────────────────────────────── */
 .skip-link {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
@@ -67,20 +231,18 @@ body {
 }
 .skip-link:focus {
   position: fixed;
-  top: 1rem;
-  left: 1rem;
+  top: 1rem; left: 1rem;
   z-index: 100;
-  width: auto;
-  height: auto;
-  padding: 0.5rem 1rem;
+  width: auto; height: auto;
+  padding: .5rem 1rem;
   margin: 0;
   overflow: visible;
   clip: auto;
-  background: #fff;
-  color: var(--color-brand-navy);
-  font-size: 0.875rem;
+  background: var(--solid);
+  color: var(--text);
+  font-size: .875rem;
   font-weight: 700;
-  border-radius: 0.25rem;
-  box-shadow: 0 0 0 2px var(--color-brand-magenta);
+  border-radius: .5rem;
+  box-shadow: 0 0 0 2px var(--accent);
   outline: none;
 }

@@ -1,58 +1,61 @@
 import type { Metadata } from 'next'
-import { AccordionItem } from '@/components/ui/AccordionItem'
-import { FAQ_ITEMS, SUPPORT_EMAIL } from '@/lib/constants'
-import { Footer } from '@/components/layout/Footer'
+import { FAQSection } from '@/components/ui/FAQSection'
+import { SUPPORT_EMAIL } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'FAQ — Unimate',
-  description:
-    'Frequently asked questions about the Unimate platform for students.',
+  description: 'Frequently asked questions about the Unimate platform for students.',
 }
 
 export default function FAQPage() {
   return (
-    <div className="w-full">
-      {/* Page hero */}
-      <section className="w-full brand-gradient py-16 md:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-display text-5xl md:text-6xl text-white leading-tight">
+    <section
+      className="relative mx-auto"
+      style={{
+        maxWidth: 860,
+        padding: 'clamp(40px,6vw,80px) clamp(18px,5vw,56px) clamp(50px,7vw,90px)',
+      }}
+    >
+      <div className="mb-[clamp(30px,4vw,48px)] text-center">
+        <h1
+          className="m-0 mb-[14px]"
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 400,
+            fontSize: 'clamp(48px,9vw,104px)',
+          }}
+        >
+          <span
+            style={{
+              background: 'var(--grad)',
+              backgroundSize: '200% auto',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              animation: 'gradShift 4s linear infinite alternate',
+            }}
+          >
             FAQ
-          </h1>
-          <p className="mt-4 text-xl text-white/90 font-bold">
-            Frequently Asked Questions
-          </p>
-        </div>
-      </section>
+          </span>
+        </h1>
+        <p data-reveal className="m-0 mb-[10px]" style={{ fontSize: 'clamp(17px,1.6vw,20px)', color: 'var(--muted)' }}>
+          Frequently Asked Questions
+        </p>
+        <p
+          data-reveal
+          className="mx-auto m-0 max-w-[620px] text-[15px] leading-[1.55]"
+          style={{ color: 'var(--muted)' }}
+        >
+          Have more questions? You can also contact support via the chat window at the bottom of the website or via
+          email at{' '}
+          <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: 'var(--pink)', fontWeight: 600 }}>
+            {SUPPORT_EMAIL}
+          </a>
+          .
+        </p>
+      </div>
 
-      {/* Accordion */}
-      <section className="w-full bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          {/* Support note */}
-          <p className="mb-10 text-base font-bold text-gray-600 leading-relaxed">
-            Have more questions? You can also contact support via the chat window
-            at the bottom of the website or via email at{' '}
-            <a
-              href={`mailto:${SUPPORT_EMAIL}`}
-              className="text-brand-magenta hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-magenta rounded"
-            >
-              {SUPPORT_EMAIL}
-            </a>
-            .
-          </p>
-
-          {/* FAQ items */}
-          <div>
-            {FAQ_ITEMS.map((item) => (
-              <AccordionItem
-                key={item.id}
-                question={item.question}
-                answer={item.answer}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-      <Footer />
-    </div>
+      <FAQSection />
+    </section>
   )
 }
